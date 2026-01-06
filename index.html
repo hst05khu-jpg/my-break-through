@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Designer Portfolio</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans JP & Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        display: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B2347', // メイン：ダークブルー
+                            red: '#D93025',  // アクセント：レッド
+                            gray: '#F3F4F6', // 背景：ライトグレー
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .text-brand-dark { color: #0B2347; }
+        .bg-brand-dark { background-color: #0B2347; }
+        .text-brand-red { color: #D93025; }
+        .bg-brand-red { background-color: #D93025; }
+        .hover-bg-brand-red:hover { background-color: #B91C1C; }
+        
+        /* ヒーローセクションのタイポグラフィ強調 */
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.02em;
+        }
+    </style>
+</head>
+<body class="bg-brand-gray text-slate-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#F3F4F6]/90 backdrop-blur-sm border-b border-gray-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-2xl tracking-tight text-brand-dark font-display">Portfolio.</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-slate-600 hover:text-brand-red font-medium transition-colors">ホーム</a>
+                    <a href="#about" class="text-slate-600 hover:text-brand-red font-medium transition-colors">私について</a>
+                    <a href="#works" class="text-slate-600 hover:text-brand-red font-medium transition-colors">制作実績</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-brand-red text-white rounded-full hover-bg-brand-red transition-colors shadow-lg shadow-red-200 font-medium">お問い合わせ</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-dark focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-gray border-t border-gray-200 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-xl">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-red hover:bg-white">ホーム</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-red hover:bg-white">私について</a>
+                <a href="#works" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-red hover:bg-white">制作実績</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-brand-red font-bold hover:bg-white">お問い合わせ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[80vh]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-left">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full border border-blue-200 bg-white text-brand-dark text-sm font-medium mb-6 shadow-sm">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-red mr-2"></span>
+                        Available for Work
+                    </div>
+                    <h1 class="hero-title text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6 text-brand-dark leading-tight">
+                        Colors <span class="text-slate-400 font-light">Logic</span>,<br>
+                        Designs <span class="text-brand-red">Magic</span>.
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-600 mb-8 leading-relaxed max-w-lg">
+                        色彩検定1級の知識と確かなコーディング技術で<br class="hidden sm:block">私の想いを伝わる形に。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#works" class="px-8 py-4 bg-brand-dark text-white rounded-full hover:bg-slate-800 transition-colors font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all text-center">
+                            実績を見る
+                        </a>
+                        <a href="#contact" class="px-8 py-4 bg-white text-brand-dark border border-gray-300 rounded-full hover:bg-gray-50 transition-colors font-medium shadow-sm hover:shadow-md text-center">
+                            連絡する
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image / Visual -->
+                <div class="relative hidden lg:block">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                         <img src="https://images.unsplash.com/photo-1558655146-d09347e0b7a8?auto=format&fit=crop&q=80&w=800" alt="Creative Design" class="w-full h-auto object-cover">
+                    </div>
+                    <!-- Abstract Elements -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-red rounded-full opacity-20 blur-2xl animate-blob"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-dark rounded-full opacity-20 blur-2xl animate-blob animation-delay-2000"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-20 right-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gray-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative order-2 md:order-1">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-gray-100 relative shadow-2xl border border-gray-200">
+                         <!-- Placeholder for Profile Image -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-brand-dark text-white">
+                            <i data-lucide="user" class="w-32 h-32 opacity-20"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800" alt="Profile" class="absolute inset-0 w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity" onerror="this.style.display='none'">
+                    </div>
+                    <!-- Experience Badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-xl shadow-xl border border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-red-50 p-2 rounded-lg text-brand-red">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Experience</p>
+                                <p class="text-lg font-bold text-brand-dark">5 Years</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2">
+                    <h2 class="text-3xl font-bold mb-6 text-brand-dark font-display">About Me</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        <span class="text-brand-dark font-bold text-lg">「感覚」ではなく「論理」で、心を動かすデザインを。</span><br><br>
+                        はじめまして、Webデザイナーの[あなたの名前]です。<br>
+                        私の強みは、<span class="font-bold text-brand-red">色彩検定1級</span>に裏打ちされた色彩理論と、それを正確に形にするコーディング技術です。<br><br>
+                        ただ美しいだけでなく、「なぜその色なのか」「どうすればユーザーを迷わせないか」を論理的に設計し、最終的なビジネス成果（CVR向上やブランディング）に貢献します。
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-brand-dark h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700 w-24">Color Theory</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-brand-red h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700 w-24">Design</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-slate-500 h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700 w-24">Coding</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-gray-100 text-brand-dark rounded-lg text-sm font-medium border border-gray-200">色彩検定1級</span>
+                        <span class="px-4 py-2 bg-gray-100 text-brand-dark rounded-lg text-sm font-medium border border-gray-200">Figma</span>
+                        <span class="px-4 py-2 bg-gray-100 text-brand-dark rounded-lg text-sm font-medium border border-gray-200">HTML/CSS</span>
+                        <span class="px-4 py-2 bg-gray-100 text-brand-dark rounded-lg text-sm font-medium border border-gray-200">React</span>
+                        <span class="px-4 py-2 bg-gray-100 text-brand-dark rounded-lg text-sm font-medium border border-gray-200">Tailwind CSS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="py-20 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-brand-dark font-display">Selected Works</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    理論と感性を組み合わせた、制作実績の一部をご紹介します。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
+                    <div class="relative overflow-hidden aspect-video bg-gray-200">
+                        <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                            <i data-lucide="image" class="w-12 h-12"></i>
+                        </div>
+                         <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="Project 1" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-3">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-brand-dark border border-blue-100">Corporate</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Corporate Site Redesign</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">
+                            信頼感を醸成する「青」のロジックに基づき、企業のブランドイメージを一新。
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-red font-medium hover:text-red-700 transition-colors">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
+                    <div class="relative overflow-hidden aspect-video bg-gray-200">
+                         <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                            <i data-lucide="image" class="w-12 h-12"></i>
+                        </div>
+                         <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&q=80&w=800" alt="Project 2" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-3">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-red-50 text-brand-red border border-red-100">EC Site</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Fashion Store App</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">
+                            「赤」をアクセントに購買意欲を刺激するUIデザイン。CVR向上に貢献。
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-red font-medium hover:text-red-700 transition-colors">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
+                    <div class="relative overflow-hidden aspect-video bg-gray-200">
+                         <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                            <i data-lucide="image" class="w-12 h-12"></i>
+                        </div>
+                         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Project 3" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-3">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-green-50 text-green-700 border border-green-100">LP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Service Landing Page</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">
+                            論理的な構成と、魔法のようなアニメーション演出でサービスの魅力を最大化。
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-red font-medium hover:text-red-700 transition-colors">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact"
